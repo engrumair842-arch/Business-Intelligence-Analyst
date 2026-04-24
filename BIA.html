@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Intelligence Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --blue: #1A4B8C; --mid: #2E75B6;
+    --accent: #00C2CB; --light: #F0F6FF; --white: #FFFFFF;
+    --gray: #6B7A90; --border: #D0DFF0;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #EBF2FA; color: #1A2A3A; min-height: 100vh; padding: 40px 20px; }
+  .page { max-width: 860px; margin: 0 auto; animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .header { background: var(--navy); border-radius: 16px 16px 0 0; padding: 44px 48px 36px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0,194,203,.18) 0%, transparent 70%); }
+  .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--mid)); }
+  .tag { display: inline-block; background: rgba(0,194,203,.15); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,194,203,.3); margin-bottom: 16px; }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: var(--white); line-height: 1.15; }
+  .meta-bar { background: var(--blue); padding: 18px 48px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .meta-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,.75); }
+  .meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .meta-item strong { color: var(--white); font-weight: 500; }
+  .body { background: var(--white); padding: 44px 48px; display: grid; gap: 36px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .summary-text { font-size: 15px; line-height: 1.8; color: #2A3A4A; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .info-card { background: var(--light); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  .info-card .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .info-card .value { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+  .resp-group { margin-bottom: 24px; }
+  .resp-group:last-child { margin-bottom: 0; }
+  .group-title { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--light); border-left: 3px solid var(--accent); padding: 7px 12px; border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+  .resp-list, .qual-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .resp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .resp-list li::before { content: ''; width: 7px; height: 7px; min-width: 7px; border-radius: 2px; background: var(--accent); margin-top: 7px; }
+  .qual-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .qual-list li::before { content: '✓'; color: var(--mid); font-weight: 700; font-size: 13px; margin-top: 2px; min-width: 16px; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill { background: var(--light); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--blue); transition: background .2s, border-color .2s; cursor: default; }
+  .skill-pill:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .footer { background: var(--navy); border-radius: 0 0 16px 16px; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer .f-left, .footer .f-right { font-size: 12px; color: rgba(255,255,255,.45); }
+  .footer strong { color: rgba(255,255,255,.75); }
+  @media (max-width: 600px) { .header, .body, .meta-bar, .footer { padding-left: 24px; padding-right: 24px; } .job-title { font-size: 26px; } .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="tag">Reporting &amp; Performance Analytics</div>
+    <h1 class="job-title">Business Intelligence Analyst</h1>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span><strong>Department:</strong>&nbsp; PMO – Reporting &amp; Performance Analytics</div>
+    <div class="meta-item"><span class="dot"></span><strong>Employment:</strong>&nbsp; Full-Time</div>
+    <div class="meta-item"><span class="dot"></span><strong>Experience:</strong>&nbsp; 4+ Years</div>
+    <div class="meta-item"><span class="dot"></span><strong>Certifications:</strong>&nbsp; Microsoft PL-300 or Tableau Certified Preferred</div>
+  </div>
+
+  <div class="body">
+
+    <div>
+      <div class="section-label">Position Summary</div>
+      <p class="summary-text">
+        The Business Intelligence Analyst is a strategic analytics role within the organization's hyperscale PMO Reporting and Performance Analytics function, responsible for transforming the organization's portfolio-wide project performance data into actionable business intelligence that informs executive strategy, client engagement, and operational improvement across the organization's hyperscale fiber delivery operations. Reporting to the VP of Program Management and working in close collaboration with the Data Analyst (Project Performance), PMO Analyst, and Portfolio Manager, this role operates at the intersection of data analysis and business strategy — going beyond raw performance metrics to synthesize cross-program delivery patterns, competitive delivery benchmarks, operational efficiency trends, and portfolio-level business insights that support the organization's growth objectives, hyperscale client retention strategies, and PMO maturity advancement. While the Data Analyst (Project Performance) builds the analytical data infrastructure and the PMO Analyst maintains reporting cadences, the Business Intelligence Analyst translates the full breadth of the organization's delivery data into strategic intelligence — identifying what the data means for the business, what it implies for future performance, and what decisions it should drive at the executive level.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label">Position Details</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Corporate HQ / Hybrid</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Certifications Required</div>
+          <div class="value">Microsoft PL-300 or Tableau Desktop Certified Preferred · PMI-PBA or CBAP a Strong Plus</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Minimum Experience</div>
+          <div class="value">4+ years Business Intelligence or Advanced Analytics · Construction, Infrastructure, or PMO Environment Preferred</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Education</div>
+          <div class="value">Bachelor's in Business Intelligence, Computer Science, Information Systems, or Statistics · Business Analytics or Data Science Accepted · Master's Preferred</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Key Responsibilities</div>
+
+      <div class="resp-group">
+        <div class="group-title">Business Intelligence Strategy &amp; Requirements</div>
+        <ul class="resp-list">
+          <li>Partner with the VP of Program Management, Portfolio Manager, Program Directors, and senior PMO leadership to identify, prioritize, and document the organization's business intelligence requirements — translating executive information needs and strategic decision-making questions into structured BI analytics specifications that guide the development of the organization's PMO intelligence capabilities</li>
+          <li>Define and maintain the organization's PMO business intelligence framework — establishing the strategic questions the organization's analytics environment must answer, the KPIs and performance dimensions required to answer them, and the reporting and visualization standards that ensure BI outputs are consistently relevant, accurate, and decision-ready for senior audiences</li>
+          <li>Conduct periodic BI needs assessments with Program Directors, Portfolio Manager, and the VP of Program Management — reviewing the adequacy of existing intelligence outputs, identifying emerging information gaps, and prioritizing new BI development initiatives that address the highest-value decision support needs across the organization's hyperscale operations</li>
+          <li>Translate business intelligence requirements into detailed BI development specifications — documenting data source requirements, calculation logic, visualization design standards, refresh frequency requirements, and user access needs for each BI output, and providing these specifications to the Data Analyst (Project Performance) and Dashboard Developer for technical implementation</li>
+          <li>Maintain the organization's BI roadmap — tracking the development pipeline of new intelligence capabilities, prioritizing BI investments based on decision-making impact, and reporting roadmap progress to the VP of Program Management on a quarterly basis</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Strategic Data Analysis &amp; Business Insight Generation</div>
+        <ul class="resp-list">
+          <li>Perform advanced cross-program and cross-portfolio business intelligence analysis — synthesizing schedule performance, cost performance, productivity metrics, quality outcomes, client satisfaction data, and resource utilization trends across the organization's full hyperscale fiber program portfolio to identify strategic patterns, systemic delivery strengths and weaknesses, and emerging business risks that are not visible at the individual program level</li>
+          <li>Develop and maintain the organization's delivery performance intelligence reports — producing structured, executive-level analytical summaries that translate portfolio KPI data into clear business narratives covering what is performing well, what is deteriorating, why variances are occurring, and what leadership actions are recommended in response</li>
+          <li>Conduct portfolio-level business trend analysis — tracking multi-quarter trends in the organization's delivery performance, cost efficiency, client satisfaction, safety incident rates, and workforce productivity across hyperscale programs, and identifying inflection points and trajectory shifts that have strategic implications for the organization's business growth plans</li>
+          <li>Perform delivery efficiency benchmarking analysis — comparing the organization's hyperscale fiber delivery performance against internal historical benchmarks, industry productivity norms, and client performance expectations to assess the organization's competitive delivery positioning and identify specific efficiency improvement opportunities with quantifiable business value</li>
+          <li>Develop client-facing business intelligence outputs — producing data-driven performance narratives, delivery track record summaries, and portfolio health analyses that support the organization's Program Directors and VP of Program Management in executive client briefings, account reviews, and contract renewal discussions with hyperscale clients</li>
+          <li>Support the organization's business development function with intelligence-driven proposal inputs — providing quantitative delivery performance data, productivity benchmarks, quality track records, and program success metrics that strengthen the organization's competitive proposals for new hyperscale fiber programs</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">BI Tool Development &amp; Data Visualization</div>
+        <ul class="resp-list">
+          <li>Design, develop, and maintain the organization's advanced business intelligence dashboards in Microsoft Power BI and Tableau — building executive-grade, interactive analytical environments that provide the VP of Program Management, Portfolio Manager, and Program Directors with on-demand access to portfolio-wide strategic intelligence across all key business performance dimensions</li>
+          <li>Develop dimensional data models and star schema structures — designing BI data models that organize the organization's project performance data into analytical dimensions (program, client, geography, delivery phase, crew type, fiber type) and fact measures (cost, schedule, productivity, quality, safety) that enable flexible, multi-dimensional business intelligence analysis across the portfolio</li>
+          <li>Build advanced DAX and calculated field logic within the organization's BI environment — developing complex performance measures, period-over-period comparison calculations, rolling averages, weighted efficiency scores, and predictive trend extrapolations that enrich the organization's BI outputs beyond standard KPI reporting</li>
+          <li>Develop data storytelling outputs — producing structured, narrative-driven analytical reports that combine quantitative performance data with qualitative business context to communicate strategic findings clearly to executive and client audiences who may not have deep familiarity with project controls data</li>
+          <li>Collaborate with the Dashboard Developer (Power BI/Tableau) to ensure all strategic BI analytical layers are correctly implemented in front-end dashboard visualizations — providing the Developer with business logic specifications, calculation definitions, and visualization design guidance that translate BI strategy into effective user-facing dashboards</li>
+          <li>Maintain and continuously improve the organization's BI tool environment — evaluating new Power BI and Tableau capabilities, implementing performance optimizations, and expanding the analytical scope of the organization's intelligence environment in line with the BI roadmap and evolving business requirements</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Data Warehousing &amp; BI Architecture</div>
+        <ul class="resp-list">
+          <li>Collaborate with the Data Analyst (Project Performance) on the design and maintenance of the organization's PMO data warehouse — providing business intelligence requirements input that shapes the data model, dimensional structure, and aggregation logic of the analytical data store to ensure it supports the full range of the organization's strategic intelligence needs</li>
+          <li>Define and document the organization's BI data governance standards — establishing naming conventions, metric definitions, calculation methodologies, and data quality acceptance criteria that ensure all BI outputs across the Reporting and Performance Analytics team are consistently defined, accurately calculated, and reliably comparable across reporting periods</li>
+          <li>Manage the integration of data from multiple source systems into the organization's BI environment — including Primavera P6 schedule data, cost management systems, EVM reporting tools, field production reports, quality inspection logs, and subcontractor performance data — ensuring all source systems are correctly connected and refreshed within the organization's BI data architecture</li>
+          <li>Evaluate and recommend enhancements to the organization's BI technology stack — assessing emerging BI platforms, cloud analytics capabilities (Microsoft Azure Synapse, AWS QuickSight, Google Looker), and data integration tools for applicability to the organization's hyperscale PMO analytics environment, and presenting business-case justified recommendations to the VP of Program Management</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Stakeholder Engagement &amp; BI Enablement</div>
+        <ul class="resp-list">
+          <li>Serve as the organization's primary BI subject matter expert — providing expert guidance to Program Directors, Portfolio Manager, PMO Compliance Manager, and Governance Manager on how to interpret, apply, and act on business intelligence findings across their respective functional areas</li>
+          <li>Facilitate executive BI review sessions — presenting portfolio intelligence findings, trend analyses, and strategic recommendations to the VP of Program Management and Program Directors in structured monthly and quarterly intelligence briefings, using clear data storytelling techniques that drive executive decision-making confidence</li>
+          <li>Develop and deliver BI literacy training for the organization's PMO leadership team — building data interpretation guides, BI tool navigation training, and analytical thinking workshops that improve PMO leaders' ability to independently access and correctly interpret the organization's BI dashboards and performance intelligence outputs</li>
+          <li>Collaborate with the organization's commercial and business development teams — providing delivery intelligence summaries, client performance benchmarking data, and portfolio track record analytics that support client account strategy, contract negotiations, and new business pursuit activities</li>
+          <li>Partner with the Governance Manager to provide BI analytical support for PMO maturity assessment activities — developing analytics that measure the organization's PMO process compliance rates, methodology adoption levels, and continuous improvement outcomes across the hyperscale delivery organization</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Continuous Improvement &amp; Innovation</div>
+        <ul class="resp-list">
+          <li>Drive continuous improvement of the organization's business intelligence capabilities — monitoring BI output quality, gathering user feedback from PMO leadership, and iterating on analytical models, dashboard designs, and intelligence narratives to continuously increase the strategic value and decision-support impact of the organization's PMO analytics environment</li>
+          <li>Identify and evaluate opportunities to incorporate advanced analytics capabilities into the organization's BI environment — including machine learning-based anomaly detection, AI-powered performance forecasting, natural language query interfaces, and automated insight generation features available in Power BI Premium and Tableau AI — and developing business case justifications for adoption where appropriate</li>
+          <li>Lead the organization's BI innovation initiatives — piloting new analytical approaches, experimenting with emerging visualization techniques, and developing proof-of-concept intelligence capabilities that demonstrate new value to PMO leadership before full-scale implementation</li>
+          <li>Contribute to the organization's post-project intelligence reviews — analyzing completed hyperscale program performance data to identify systematic patterns, estimation biases, and delivery model insights that have strategic implications for how the organization plans, bids, and executes future hyperscale fiber programs</li>
+          <li>Stay current with developments in business intelligence, data analytics, and construction performance measurement — maintaining active engagement with PMI, AACE, and BI industry communities, and applying relevant innovations to advance the organization's PMO intelligence capabilities</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="section-label">Qualifications &amp; Requirements</div>
+      <ul class="qual-list">
+        <li>Must be authorized to work in the United States without current or future visa sponsorship; The organization participates in E-Verify</li>
+        <li>Bachelor's degree in Business Intelligence, Computer Science, Information Systems, or Statistics required; Business Analytics or Data Science accepted with directly relevant BI experience; Master's degree in Business Intelligence, Data Science, or Business Analytics strongly preferred</li>
+        <li>4+ years of progressive business intelligence experience — with demonstrated expertise in strategic data analysis, dimensional data modeling, advanced BI dashboard development, and business intelligence requirements gathering in a project controls, PMO, construction, or infrastructure analytics environment</li>
+        <li>Experience delivering business intelligence solutions in a hyperscale data center, telecom infrastructure, or mission-critical construction PMO environment in the United States is strongly preferred</li>
+        <li>Microsoft Certified: Power BI Data Analyst Associate (PL-300) or Tableau Desktop Certified Professional preferred; PMI Professional in Business Analysis (PMI-PBA) or Certified Business Analysis Professional (CBAP) are a strong plus</li>
+        <li>Advanced proficiency in Microsoft Power BI — including complex DAX measure development, dimensional data model design, star schema implementation, row-level security, Power Query transformation, and Power BI Premium analytics features</li>
+        <li>Proficiency in Tableau — including calculated field development, LOD expressions, data blending, dashboard design, and Tableau Server/Cloud administration for enterprise BI deployment</li>
+        <li>Strong SQL proficiency — including complex multi-table query development, window functions, CTEs, and data aggregation logic for BI data extraction and transformation</li>
+        <li>Working knowledge of data warehousing concepts — including dimensional modeling, star schema design, ETL/ELT processes, and data mart architecture sufficient to effectively collaborate with data engineers and the Data Analyst (Project Performance) on BI data infrastructure requirements</li>
+        <li>Strong working knowledge of project performance concepts — including EVM metrics (SPI, CPI, EAC), schedule performance analysis, cost variance interpretation, and productivity benchmarking — sufficient to design meaningful BI intelligence for construction PMO audiences</li>
+        <li>Exceptional data storytelling and communication skills — demonstrated ability to translate complex analytical findings into compelling, executive-ready business narratives through structured reports, presentations, and interactive dashboard experiences</li>
+        <li>Strong business acumen — demonstrated ability to connect data insights to strategic business decisions, understand the commercial implications of delivery performance trends, and frame analytical findings in terms of business impact rather than technical metrics alone</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">Microsoft Power BI (Advanced)</span>
+        <span class="skill-pill">Tableau Desktop &amp; Server</span>
+        <span class="skill-pill">Dimensional Data Modeling</span>
+        <span class="skill-pill">Star Schema Design</span>
+        <span class="skill-pill">DAX &amp; LOD Expressions</span>
+        <span class="skill-pill">SQL (Advanced)</span>
+        <span class="skill-pill">BI Requirements Gathering</span>
+        <span class="skill-pill">Business Intelligence Strategy</span>
+        <span class="skill-pill">Data Storytelling</span>
+        <span class="skill-pill">Executive Intelligence Briefings</span>
+        <span class="skill-pill">Portfolio Trend Analysis</span>
+        <span class="skill-pill">Delivery Benchmarking</span>
+        <span class="skill-pill">BI Roadmap Development</span>
+        <span class="skill-pill">EVM Intelligence Reporting</span>
+        <span class="skill-pill">Data Governance Standards</span>
+        <span class="skill-pill">BI Innovation &amp; Adoption</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="f-left">Hyperscale PMO &nbsp;·&nbsp; <strong>Job Description #16 of 18</strong></div>
+    <div class="f-right">April 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
